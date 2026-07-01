@@ -37,4 +37,17 @@ model PetReport {
   lng         Float
   status      ReportStatus @default(LOST)
   createdAt   DateTime     @default(now())
+
+  sightings Sighting[]
+}
+
+model Sighting {
+  id        String     @id @default(uuid())
+  reportId  String?
+  report    PetReport? @relation(fields: [reportId], references: [id])
+  photoUrl  String
+  lat       Float
+  lng       Float
+  note      String?
+  createdAt DateTime   @default(now())
 }
