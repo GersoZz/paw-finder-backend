@@ -40,6 +40,13 @@ export type CreateReportDto = {
 
 export type ReportStatusAction = 'spotted' | 'reunited' | 'close';
 
+export type CreateSightingDto = {
+  reportId?: string;
+  lat: number;
+  lng: number;
+  note?: string;
+};
+
 declare global {
   namespace Express {
     interface Request {
