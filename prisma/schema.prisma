@@ -13,4 +13,28 @@ model User {
   password  String
   name      String
   createdAt DateTime @default(now())
+
+  reports PetReport[]
+}
+
+enum ReportStatus {
+  LOST
+  SPOTTED
+  REUNITED
+  CLOSED
+}
+
+model PetReport {
+  id          String       @id @default(uuid())
+  ownerId     String
+  owner       User         @relation(fields: [ownerId], references: [id])
+  name        String
+  species     String
+  breed       String?
+  description String
+  photoUrl    String
+  lat         Float
+  lng         Float
+  status      ReportStatus @default(LOST)
+  createdAt   DateTime     @default(now())
 }
