@@ -47,6 +47,21 @@ export type CreateSightingDto = {
   note?: string;
 };
 
+export type AlertFeedItem = {
+  id: string;
+  ownerId: string;
+  name: string;
+  species: string;
+  breed: string | null;
+  description: string;
+  photoUrl: string;
+  lat: number;
+  lng: number;
+  status: string;
+  createdAt: Date;
+  viewed: boolean;
+};
+
 declare global {
   namespace Express {
     interface Request {

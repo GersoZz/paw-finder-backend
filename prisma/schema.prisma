@@ -14,7 +14,8 @@ model User {
   name      String
   createdAt DateTime @default(now())
 
-  reports PetReport[]
+  reports    PetReport[]
+  alertViews AlertView[]
 }
 
 enum ReportStatus {
@@ -38,7 +39,8 @@ model PetReport {
   status      ReportStatus @default(LOST)
   createdAt   DateTime     @default(now())
 
-  sightings Sighting[]
+  sightings  Sighting[]
+  alertViews AlertView[]
 }
 
 model Sighting {
@@ -50,4 +52,15 @@ model Sighting {
   lng       Float
   note      String?
   createdAt DateTime   @default(now())
+}
+
+model AlertView {
+  id       String   @id @default(uuid())
+  userId   String
+  user     User     @relation(fields: [userId], references: [id])
+  reportId String
+  report   PetReport @relation(fields: [reportId], references: [id])
+  viewedAt DateTime @default(now())
+
+  @@unique([userId, reportId])
 }
