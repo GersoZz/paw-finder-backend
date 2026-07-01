@@ -1,3 +1,4 @@
+import { NotFoundError } from '../errors/index.js';
 import * as reportRepository from '../repositories/reportRepository.js';
 import type { CreateReportDto } from '../types/index.js';
 import type { PetReport } from '../generated/prisma/client.js';
@@ -20,4 +21,14 @@ export async function createReport(
     lat: data.lat,
     lng: data.lng,
   });
+}
+
+export function listActiveReports(): Promise<PetReport[]> {
+  return reportRepository.listActive();
+}
+
+export async function getReportById(id: string): Promise<PetReport> {
+  const report = await reportRepository.findById(id);
+  if (!report) throw new NotFoundError('Report not found');
+  return report;
 }

@@ -10,3 +10,9 @@ export const createReportSchema = {
     lng: z.coerce.number(),
   }),
 };
+
+export const reportIdSchema = {
+  params: z.object({
+    id: z.uuid(),
+  }),
+};

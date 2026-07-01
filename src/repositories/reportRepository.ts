@@ -1,5 +1,6 @@
 import { prisma } from '../config/prisma.js';
 import type { PetReport } from '../generated/prisma/client.js';
+import { ReportStatus } from '../constants/reportStatus.js';
 
 export function create(data: {
   ownerId: string;
@@ -20,4 +21,11 @@ export function findById(id: string): Promise<PetReport | null> {
 
 export function listByOwner(ownerId: string): Promise<PetReport[]> {
   return prisma.petReport.findMany({ where: { ownerId }, orderBy: { createdAt: 'desc' } });
+}
+
+export function listActive(): Promise<PetReport[]> {
+  return prisma.petReport.findMany({
+    where: { status: { in: [ReportStatus.LOST, ReportStatus.SPOTTED] } },
+    orderBy: { createdAt: 'desc' },
+  });
 }

@@ -3,7 +3,7 @@ import * as reportController from '../controllers/reportController.js';
 import { authenticate } from '../middlewares/authenticate.js';
 import { upload } from '../middlewares/upload.js';
 import { validate } from '../middlewares/validate.js';
-import { createReportSchema } from '../validators/reportValidators.js';
+import { createReportSchema, reportIdSchema } from '../validators/reportValidators.js';
 
 const router = Router();
 
@@ -14,5 +14,8 @@ router.post(
   validate(createReportSchema),
   reportController.create,
 );
+
+router.get('/', reportController.list);
+router.get('/:id', validate(reportIdSchema), reportController.getById);
 
 export default router;

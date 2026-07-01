@@ -9,3 +9,13 @@ export const create = asyncHandler(async (req: Request, res: Response) => {
   const report = await reportService.createReport(req.user!.id, req.body, req.file.buffer);
   res.status(201).json(report);
 });
+
+export const list = asyncHandler(async (_req: Request, res: Response) => {
+  const reports = await reportService.listActiveReports();
+  res.status(200).json(reports);
+});
+
+export const getById = asyncHandler(async (req: Request, res: Response) => {
+  const report = await reportService.getReportById(req.params.id as string);
+  res.status(200).json(report);
+});
