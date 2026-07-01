@@ -5,3 +5,16 @@ export type RequestSchema = {
   params?: ZodType;
   query?: ZodType;
 };
+
+export type RegisterDto = {
+  email: string;
+  password: string;
+  name: string;
+};
+
+export type SafeUser = {
+  id: string;
+  email: string;
+  name: string;
+  createdAt: Date;
+};
