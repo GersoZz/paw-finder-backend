@@ -34,3 +34,19 @@ export function listActive(): Promise<PetReport[]> {
 export function updateStatus(id: string, status: ReportStatus): Promise<PetReport> {
   return prisma.petReport.update({ where: { id }, data: { status } });
 }
+
+export function searchActive(meta: {
+  species?: string;
+  breed?: string;
+  color?: string;
+}): Promise<PetReport[]> {
+  return prisma.petReport.findMany({
+    where: {
+      status: { in: [ReportStatus.LOST, ReportStatus.SPOTTED] },
+      ...(meta.species && { species: { equals: meta.species, mode: 'insensitive' } }),
+      ...(meta.breed && { breed: { equals: meta.breed, mode: 'insensitive' } }),
+      ...(meta.color && { color: { equals: meta.color, mode: 'insensitive' } }),
+    },
+    orderBy: { createdAt: 'desc' },
+  });
+}
