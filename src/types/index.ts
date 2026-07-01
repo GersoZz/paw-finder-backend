@@ -62,6 +62,27 @@ export type AlertFeedItem = {
   viewed: boolean;
 };
 
+export type SearchMetadata = {
+  species?: string;
+  breed?: string;
+  color?: string;
+  lat?: number;
+  lng?: number;
+};
+
+export type SearchResult = {
+  id: string;
+  source: 'REPORT' | 'ORGANIZATION';
+  name: string;
+  species: string;
+  breed?: string;
+  description: string;
+  photoUrl?: string;
+  lat?: number;
+  lng?: number;
+  contact?: string;
+};
+
 declare global {
   namespace Express {
     interface Request {
