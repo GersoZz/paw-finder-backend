@@ -18,6 +18,7 @@ export async function createReport(
     name: data.name,
     species: data.species,
     breed: data.breed,
+    color: data.color,
     description: data.description,
     photoUrl,
     lat: data.lat,

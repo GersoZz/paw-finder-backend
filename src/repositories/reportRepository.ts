@@ -7,6 +7,7 @@ export function create(data: {
   name: string;
   species: string;
   breed?: string;
+  color?: string;
   description: string;
   photoUrl: string;
   lat: number;

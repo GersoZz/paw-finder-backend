@@ -32,6 +32,7 @@ model PetReport {
   name        String
   species     String
   breed       String?
+  color       String?
   description String
   photoUrl    String
   lat         Float

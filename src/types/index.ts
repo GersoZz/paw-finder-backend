@@ -33,6 +33,7 @@ export type CreateReportDto = {
   name: string;
   species: string;
   breed?: string;
+  color?: string;
   description: string;
   lat: number;
   lng: number;
