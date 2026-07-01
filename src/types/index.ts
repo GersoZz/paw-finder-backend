@@ -29,6 +29,15 @@ export type AuthTokenPayload = {
   email: string;
 };
 
+export type CreateReportDto = {
+  name: string;
+  species: string;
+  breed?: string;
+  description: string;
+  lat: number;
+  lng: number;
+};
+
 declare global {
   namespace Express {
     interface Request {
