@@ -19,3 +19,8 @@ export const getById = asyncHandler(async (req: Request, res: Response) => {
   const report = await reportService.getReportById(req.params.id as string);
   res.status(200).json(report);
 });
+
+export const changeStatus = asyncHandler(async (req: Request, res: Response) => {
+  const report = await reportService.changeStatus(req.params.id as string, req.user!.id, req.body.action);
+  res.status(200).json(report);
+});

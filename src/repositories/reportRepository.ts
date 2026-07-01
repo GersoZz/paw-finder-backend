@@ -29,3 +29,7 @@ export function listActive(): Promise<PetReport[]> {
     orderBy: { createdAt: 'desc' },
   });
 }
+
+export function updateStatus(id: string, status: ReportStatus): Promise<PetReport> {
+  return prisma.petReport.update({ where: { id }, data: { status } });
+}

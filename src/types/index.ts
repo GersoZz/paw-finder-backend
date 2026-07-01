@@ -38,6 +38,8 @@ export type CreateReportDto = {
   lng: number;
 };
 
+export type ReportStatusAction = 'spotted' | 'reunited' | 'close';
+
 declare global {
   namespace Express {
     interface Request {

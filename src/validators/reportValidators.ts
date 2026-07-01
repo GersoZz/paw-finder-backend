@@ -16,3 +16,12 @@ export const reportIdSchema = {
     id: z.uuid(),
   }),
 };
+
+export const changeStatusSchema = {
+  params: z.object({
+    id: z.uuid(),
+  }),
+  body: z.object({
+    action: z.enum(['spotted', 'reunited', 'close']),
+  }),
+};
