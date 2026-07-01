@@ -18,3 +18,13 @@ export type SafeUser = {
   name: string;
   createdAt: Date;
 };
+
+export type LoginDto = {
+  email: string;
+  password: string;
+};
+
+export type AuthTokenPayload = {
+  id: string;
+  email: string;
+};
