@@ -65,3 +65,19 @@ model AlertView {
 
   @@unique([userId, reportId])
 }
+
+enum OrganizationType {
+  NGO
+}
+
+model Organization {
+  id          String           @id @default(uuid())
+  name        String
+  type        OrganizationType @default(NGO)
+  species     String
+  breed       String?
+  description String
+  contact     String
+  photoUrl    String?
+  createdAt   DateTime         @default(now())
+}
